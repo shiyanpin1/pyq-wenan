@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>朋友圈文案生成器 - 免费在线一键生成高质量朋友圈文案</title>
+<meta name="description" content="免费朋友圈文案生成器，支持产品推广、生活日常、励志正能量、节日祝福等多种场景，一键生成高质量朋友圈文案，微商、创业者必备工具。">
+<meta name="keywords" content="朋友圈文案,文案生成器,朋友圈怎么写,微商文案,朋友圈素材,文案模板">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "微软雅黑", sans-serif; background: #f5f7fa; color: #333; min-height: 100vh; }
+
+  header { background: #fff; border-bottom: 1px solid #eee; padding: 0 20px; }
+  .header-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .logo { font-size: 18px; font-weight: 600; color: #ff6b35; }
+  .logo span { color: #333; }
+  nav a { font-size: 13px; color: #666; text-decoration: none; margin-left: 20px; }
+  nav a:hover { color: #ff6b35; }
+
+  .hero { background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%); color: #fff; padding: 40px 20px 50px; text-align: center; }
+  .hero h1 { font-size: 26px; font-weight: 700; margin-bottom: 10px; }
+  .hero p { font-size: 14px; opacity: 0.9; }
+
+  .main { max-width: 860px; margin: -24px auto 40px; padding: 0 16px; }
+
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); padding: 24px; margin-bottom: 16px; }
+
+  .section-title { font-size: 15px; font-weight: 600; color: #222; margin-bottom: 14px; }
+  .section-title span { color: #ff6b35; }
+
+  .scene-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media(max-width:600px){ .scene-grid { grid-template-columns: repeat(3, 1fr); } }
+  .scene-btn { border: 1.5px solid #e8e8e8; background: #fafafa; border-radius: 8px; padding: 10px 4px; text-align: center; cursor: pointer; font-size: 13px; color: #555; transition: all .18s; user-select: none; }
+  .scene-btn:hover { border-color: #ff6b35; color: #ff6b35; background: #fff7f4; }
+  .scene-btn.active { border-color: #ff6b35; background: #fff3ee; color: #ff6b35; font-weight: 500; }
+  .scene-icon { font-size: 20px; display: block; margin-bottom: 4px; }
+
+  label { font-size: 13px; color: #555; display: block; margin-bottom: 6px; }
+  input[type=text], textarea, select {
+    width: 100%; border: 1.5px solid #e8e8e8; border-radius: 8px;
+    padding: 10px 12px; font-size: 14px; color: #333; outline: none;
+    font-family: inherit; transition: border-color .18s; background: #fafafa;
+  }
+  input[type=text]:focus, textarea:focus, select:focus { border-color: #ff6b35; background: #fff; }
+  textarea { resize: vertical; min-height: 80px; }
+
+  .form-row { margin-bottom: 16px; }
+  .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  @media(max-width:500px){ .form-row-2 { grid-template-columns: 1fr; } }
+
+  .tone-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tone-btn { border: 1.5px solid #e8e8e8; background: #fafafa; border-radius: 20px; padding: 6px 14px; font-size: 13px; color: #555; cursor: pointer; transition: all .18s; }
+  .tone-btn:hover { border-color: #ff6b35; color: #ff6b35; }
+  .tone-btn.active { border-color: #ff6b35; background: #fff3ee; color: #ff6b35; font-weight: 500; }
+
+  .gen-btn { width: 100%; background: linear-gradient(90deg, #ff6b35, #f7931e); color: #fff; border: none; border-radius: 10px; padding: 14px; font-size: 16px; font-weight: 600; cursor: pointer; letter-spacing: 1px; transition: opacity .18s; margin-top: 4px; }
+  .gen-btn:hover { opacity: 0.9; }
+  .gen-btn:active { opacity: 0.8; }
+
+  .result-area { display: none; }
+  .result-area.show { display: block; }
+
+  .result-list { display: flex; flex-direction: column; gap: 12px; }
+  .result-item { border: 1.5px solid #f0f0f0; border-radius: 10px; padding: 16px; background: #fafafa; position: relative; }
+  .result-item:hover { border-color: #ff6b35; background: #fff; }
+  .result-text { font-size: 14px; line-height: 1.8; color: #333; white-space: pre-wrap; padding-right: 60px; }
+  .copy-btn { position: absolute; top: 12px; right: 12px; background: #ff6b35; color: #fff; border: none; border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; transition: opacity .18s; }
+  .copy-btn:hover { opacity: 0.85; }
+  .copy-btn.copied { background: #52c41a; }
+
+  .result-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .result-header .rh-title { font-size: 15px; font-weight: 600; color: #222; }
+  .copy-all-btn { font-size: 12px; color: #ff6b35; border: 1px solid #ff6b35; background: #fff; border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+
+  .loading { text-align: center; padding: 30px; display: none; }
+  .loading.show { display: block; }
+  .spinner { width: 36px; height: 36px; border: 3px solid #f0f0f0; border-top-color: #ff6b35; border-radius: 50%; animation: spin .8s linear infinite; margin: 0 auto 12px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .tips-section { margin-top: 40px; }
+  .tips-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  @media(max-width:600px){ .tips-grid { grid-template-columns: 1fr; } }
+  .tip-card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 1px 8px rgba(0,0,0,0.06); }
+  .tip-icon { font-size: 22px; margin-bottom: 8px; }
+  .tip-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #222; }
+  .tip-desc { font-size: 12px; color: #888; line-height: 1.6; }
+
+  .faq { margin-top: 32px; }
+  .faq-item { background: #fff; border-radius: 10px; padding: 16px 20px; margin-bottom: 10px; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+  .faq-q { font-size: 14px; font-weight: 600; color: #222; margin-bottom: 8px; }
+  .faq-a { font-size: 13px; color: #666; line-height: 1.7; }
+
+  footer { background: #fff; border-top: 1px solid #f0f0f0; text-align: center; padding: 20px; font-size: 12px; color: #aaa; margin-top: 40px; }
+
+  .count-badge { background: #fff3ee; color: #ff6b35; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-left: 8px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">文案<span>助手</span></div>
+    <nav>
+      <a href="#generator">生成文案</a>
+      <a href="#tips">写作技巧</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>朋友圈文案生成器</h1>
+  <p>免费 · 好用 · 一键生成 · 日均帮助 10000+ 人写出高质量文案</p>
+</div>
+
+<div class="main" id="generator">
+
+  <div class="card">
+    <div class="section-title">① 选择场景 <span>*</span></div>
+    <div class="scene-grid" id="sceneGrid">
+      <div class="scene-btn active" data-scene="产品推广">
+        <span class="scene-icon">🛍️</span>产品推广
+      </div>
+      <div class="scene-btn" data-scene="励志正能量">
+        <span class="scene-icon">💪</span>励志正能量
+      </div>
+      <div class="scene-btn" data-scene="生活日常">
+        <span class="scene-icon">☀️</span>生活日常
+      </div>
+      <div class="scene-btn" data-scene="节日祝福">
+        <span class="scene-icon">🎉</span>节日祝福
+      </div>
+      <div class="scene-btn" data-scene="创业故事">
+        <span class="scene-icon">🚀</span>创业故事
+      </div>
+      <div class="scene-btn" data-scene="美食探店">
+        <span class="scene-icon">🍜</span>美食探店
+      </div>
+      <div class="scene-btn" data-scene="旅行打卡">
+        <span class="scene-icon">✈️</span>旅行打卡
+      </div>
+      <div class="scene-btn" data-scene="读书学习">
+        <span class="scene-icon">📚</span>读书学习
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">② 填写关键信息</div>
+
+    <div class="form-row">
+      <label>关键词（产品名/地点/心情，用逗号分隔）</label>
+      <input type="text" id="keywords" placeholder="例如：护肤品，补水，光泽感" maxlength="80">
+    </div>
+
+    <div class="form-row-2">
+      <div>
+        <label>文案长度</label>
+        <select id="length">
+          <option value="short">短文案（50字内）</option>
+          <option value="medium" selected>中等（100字左右）</option>
+          <option value="long">长文案（200字+）</option>
+        </select>
+      </div>
+      <div>
+        <label>生成数量</label>
+        <select id="count">
+          <option value="3" selected>3条</option>
+          <option value="5">5条</option>
+          <option value="8">8条</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>文案风格</label>
+      <div class="tone-btns" id="toneBtns">
+        <div class="tone-btn active" data-tone="真实走心">真实走心</div>
+        <div class="tone-btn" data-tone="幽默搞怪">幽默搞怪</div>
+        <div class="tone-btn" data-tone="高级文艺">高级文艺</div>
+        <div class="tone-btn" data-tone="简洁干脆">简洁干脆</div>
+        <div class="tone-btn" data-tone="热情活力">热情活力</div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>补充说明（可选）</label>
+      <textarea id="extra" placeholder="例如：目标受众是25-35岁女性，想突出价格实惠…"></textarea>
+    </div>
+
+    <button class="gen-btn" onclick="generate()">✨ 立即生成文案</button>
+  </div>
+
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <p style="color:#999;font-size:13px;">正在为你生成专属文案…</p>
+  </div>
+
+  <div class="card result-area" id="resultArea">
+    <div class="result-header">
+      <div class="rh-title">生成结果 <span class="count-badge" id="resultCount">0条</span></div>
+      <button class="copy-all-btn" onclick="copyAll()">复制全部</button>
+    </div>
+    <div class="result-list" id="resultList"></div>
+  </div>
+
+</div>
+
+<div class="main tips-section" id="tips">
+  <div style="font-size:18px;font-weight:700;color:#222;margin-bottom:16px;">朋友圈写作技巧</div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">🎯</div>
+      <div class="tip-title">开头要抓眼球</div>
+      <div class="tip-desc">前10个字决定用户是否继续看。用疑问、数字、反差来制造好奇心。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💬</div>
+      <div class="tip-title">说人话，别说广告语</div>
+      <div class="tip-desc">「用了3天皮肤变好了」比「深度滋养，焕发光彩」让人信服100倍。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📸</div>
+      <div class="tip-title">文案配图要统一</div>
+      <div class="tip-desc">文案风格要和图片调性一致。文艺图配文艺文，生活图配生活感文字。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⏰</div>
+      <div class="tip-title">发布时间有讲究</div>
+      <div class="tip-desc">早7-9点、午12-13点、晚20-22点是互动高峰，尽量在这三个时段发。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔁</div>
+      <div class="tip-title">引导互动提高曝光</div>
+      <div class="tip-desc">末尾加一句问题或投票：「你更喜欢哪款？」能显著增加评论数。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">✏️</div>
+      <div class="tip-title">保持稳定更新频率</div>
+      <div class="tip-desc">每天1-3条比偶尔发10条效果好。稳定输出才能建立信任感。</div>
+    </div>
+  </div>
+</div>
+
+<div class="main faq" id="faq">
+  <div style="font-size:18px;font-weight:700;color:#222;margin-bottom:16px;">常见问题</div>
+  <div class="faq-item">
+    <div class="faq-q">这个工具完全免费吗？</div>
+    <div class="faq-a">是的，完全免费，不需要注册，不需要付费，随时可以使用。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">生成的文案可以直接用吗？</div>
+    <div class="faq-a">可以直接使用，也建议根据自己的实际情况稍作修改，加入个人细节会更真实，效果更好。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">为什么我的朋友圈点赞少？</div>
+    <div class="faq-a">主要原因有三个：发布时间不对、内容太像广告、缺乏互动引导。建议结合上方写作技巧使用本工具生成文案。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">支持哪些场景？</div>
+    <div class="faq-a">目前支持产品推广、励志正能量、生活日常、节日祝福、创业故事、美食探店、旅行打卡、读书学习共8大场景，后续将持续增加。</div>
+  </div>
+</div>
+
+<footer>
+  © 2026 文案助手 · 免费朋友圈文案生成工具 · 每天帮你轻松搞定文案
+</footer>
+
+<script>
+let selectedScene = '产品推广';
+let selectedTone = '真实走心';
+
+document.querySelectorAll('.scene-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.scene-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    selectedScene = this.dataset.scene;
+  });
+});
+
+document.querySelectorAll('.tone-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.tone-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    selectedTone = this.dataset.tone;
+  });
+});
+
+const templates = {
+  '产品推广': {
+    '真实走心': [
+      "用了{kw}快一个月了，说真的没想到效果这么好。之前一直在用大牌，后来朋友推荐才试的，现在根本停不下来。不是托，是真心觉得好才发出来分享。有需要的可以直接问我✌️",
+      "说实话，我是个很少在朋友圈安利东西的人，但这次忍不住了。{kw}真的让我惊喜到，细节、品质、体验都超出预期。如果你也在纠结，可以找我聊聊，不买也没事，就是真心想分享一下好东西。",
+      "收到好多朋友问{kw}的情况，统一回复一下：真的好用，不然我也不会一直在用。价格不是最便宜的，但性价比真的很高。如果有需要欢迎私信，我来帮你参谋参谋🌸",
+    ],
+    '幽默搞怪': [
+      "好了，我又双叒叕买{kw}了……理智告诉我不能再买了，但手已经下单了。这就是传说中的「明知故犯」吧。不过说真的，真的很好用，不然我的购物车早就放弃它了😂",
+      "被{kw}支配的第N天，愉快地继续被支配。朋友问我为什么天天夸它，因为夸完它我就能用得理直气壮啊哈哈哈。需要的找我，不需要的也来唠嗑🤣",
+      "今天的日记：起床→想起{kw}→开心了一整天。就这样。有没有跟我一样的人！！😂",
+    ],
+    '高级文艺': [
+      "有些东西，不需要解释太多，用了就知道。{kw}，是我今年最满意的选择之一。生活里总要有几样真正喜欢的东西，值得。",
+      "慢下来，感受一下好东西带来的细微变化。{kw}让我开始重新理解「品质感」这三个字。不是价格，是那种对细节的认真。",
+      "推荐{kw}，不是因为要卖你什么，是因为我自己被打动了，就想让你们也感受一下这种被好好对待的感觉。",
+    ],
+    '简洁干脆': [
+      "{kw}，用过的都说好。不废话，需要的找我。",
+      "入手{kw}一个月，好用，回购，推荐。三个词说完了。",
+      "这个月最值的消费：{kw}。需要的扣1。",
+    ],
+    '热情活力': [
+      "姐妹们！！{kw}真的绝了绝了绝了！！我已经推荐给身边每一个朋友了！！有没有跟我一起用的！举手举手🙋‍♀️",
+      "来来来！今天必须安利{kw}！超级无敌好用！用完马上来跟我报喜！我等着！冲！🔥",
+      "天！{kw}！太！好！用！了！谁用谁知道！赶紧的！别犹豫！就差你了！💥",
+    ],
+  },
+  '励志正能量': {
+    '真实走心': [
+      "最近有人问我怎么保持动力，说实话，我也有很多迷茫的时候。{kw}。但我发现，只要每天进步一点点，回头看的时候，真的会觉得不一样了。加油，是说给你的，也是说给我自己的。",
+      "有时候不是不努力，是不知道努力的方向。{kw}。但慢慢地我明白了，先做起来再说，方向会在路上越来越清晰的。与你共勉❤️",
+      "今天想和大家分享一个小感悟：{kw}。不是鸡汤，是我最近真实经历之后的感受。希望对你们也有用。",
+    ],
+    '高级文艺': [
+      "所有厚积薄发的人，都曾经历过一段无人问津的时光。{kw}。相信过程，结果会来的。",
+      "不是所有努力都能立刻看到结果，但所有结果都能找到努力的影子。{kw}。慢慢来，比较快。",
+      "你现在经历的一切，都是在为某个时刻做准备。{kw}。好好走，不要急。",
+    ],
+    '简洁干脆': [
+      "{kw}。今天也要加油。",
+      "记住：{kw}。其他的，走一步算一步。",
+      "今日份动力：{kw}。开干。",
+    ],
+    '热情活力': [
+      "今天也是元气满满的一天！！{kw}！！相信自己可以的！！冲冲冲！！💪🔥",
+      "所有在努力的人，都是最帅的！！{kw}！！我们一起加油！！今天必须赢！！🚀",
+      "没有什么过不去的！！{kw}！！站起来继续！！你行的！！我永远支持你！！❤️‍🔥",
+    ],
+    '幽默搞怪': [
+      "今天又是被{kw}支配的一天，该努力还是要努力，毕竟懒也懒不出钱来😂 加油！",
+      "{kw}，这道理我懂，执行起来就算了😅 不过今天真的迈出去一小步了，给自己鼓个掌！",
+      "别人在努力，我在……也在努力！！{kw}！只不过努力方式比较独特哈哈哈 冲！",
+    ],
+  },
+  '生活日常': {
+    '真实走心': [
+      "今天过得很平淡，但莫名心情很好。{kw}。可能这就是生活本来的样子，不需要每天都轰轰烈烈，安静的满足感也挺好的。",
+      "最近一直在{kw}，发现认真过好每一个普通的日子，其实挺幸福的。希望你们今天也有一个小确幸。🌿",
+      "有时候想，人活着图什么呢。{kw}。大概就是这些小事堆出来的感觉吧。挺好的。",
+    ],
+    '幽默搞怪': [
+      "今天做了一件非常了不起的事：{kw}。对，就这，已经值得表扬自己了好吗😂",
+      "{kw}。这就是我今天最高光的时刻了，别问了，就这水平🤣",
+      "人生三大喜事：{kw}。今天成功占一条，今天圆满✅😄",
+    ],
+    '高级文艺': [
+      "今天，{kw}。生活里总有些小事，值得被认真对待。",
+      "慢生活的意义，大概就是{kw}这样的瞬间。不急，不赶，刚刚好。🍃",
+      "{kw}。有些时刻，不需要分享给所有人，只是自己静静感受一下，就够了。",
+    ],
+    '简洁干脆': [
+      "今天：{kw}。很好，继续。",
+      "{kw}，生活还不错。",
+      "记录一下：{kw}。就这。",
+    ],
+    '热情活力': [
+      "今天也是超级快乐的一天！！{kw}！！生活就是要这么过！！爱了爱了！！😍🌟",
+      "每天都是好日子！！今天{kw}！！快乐给你们！！一起开心吧！！🥳",
+      "爱生活爱自己！！{kw}！！今天也很好！！开心分享给大家！！☀️",
+    ],
+  },
+  '节日祝福': {
+    '真实走心': [
+      "今天是{kw}，特别想跟大家说一句：感谢每一个一直支持我、陪着我的人。有你们真的很幸运。节日快乐，要开心哦❤️",
+      "{kw}快乐。希望你们今天都被温柔对待，被爱包围。🎊",
+      "值得被好好祝福的日子，当然要发朋友圈！{kw}快乐！愿你们所有的心愿都成真🌟",
+    ],
+    '幽默搞怪': [
+      "{kw}，先祝大家节日快乐！然后，礼物可以开始准备了哦😜 期待ing！",
+      "又到{kw}了！每年这时候最开心的就是……收礼物哈哈哈 祝大家快乐！🎁",
+      "{kw}快乐！今天的借口是节日，所以什么都可以原谅，包括我去买买买😂",
+    ],
+    '高级文艺': [
+      "{kw}，愿你所经历的一切，都温柔以待。🌸",
+      "节日是一个停下来感受美好的理由。{kw}快乐，好好爱自己。",
+      "岁月流转，{kw}又至。希望每一年的此刻，你都比上一年更快乐。",
+    ],
+    '简洁干脆': [
+      "{kw}快乐！",
+      "节日快乐，{kw}，一切顺心。",
+      "{kw}，愿你开心每一天。",
+    ],
+    '热情活力': [
+      "{kw}！！！快乐快乐快乐！！！大家都要开心！！！今天必须笑😁🎉！！！",
+      "节日快乐！！{kw}！！爱你们所有人！！比心比心比心！！❤️❤️❤️",
+      "{kw}到了！！开心炸了有没有！！祝大家所有愿望统统实现！！冲！！🎊🎊",
+    ],
+  },
+  '创业故事': {
+    '真实走心': [
+      "创业这条路，比我想象的难，也比我想象的值得。{kw}。现在回头看，每一步踩过的坑都算数，都变成了经验。感谢一路相信我的人❤️",
+      "今天想聊聊{kw}。不是成功学，就是一个普通人在路上的真实感受。有同路人吗，咱们互相打气。",
+      "不是每天都充满激情，也会有想放弃的时候。但{kw}，让我觉得还是要继续走下去。分享给同样在路上的你。",
+    ],
+    '高级文艺': [
+      "所有认真做事的人，终会被世界看见。{kw}，我相信这一点。",
+      "创业不是一场冲刺，是一场马拉松。{kw}。慢，但不停。",
+      "有人问我为什么还在坚持。因为{kw}，这件事本身就是答案。",
+    ],
+    '简洁干脆': [
+      "{kw}，在路上，继续走。",
+      "今天进展：{kw}。还行，继续。",
+      "创业第N天，{kw}，记录一下。",
+    ],
+    '幽默搞怪': [
+      "创业者的日常：{kw}，然后继续假装自己很厉害😂 不过，真的很充实，哈哈！",
+      "今天又是跌宕起伏的一天！{kw}！创业就是这样，刺激，哈哈哈！😅 继续！",
+      "老板的烦恼：{kw}。但是没关系，解决完这个还有下一个，这就是创业的乐趣……吧？😂",
+    ],
+    '热情活力': [
+      "燃！！{kw}！！创业就要这种感觉！！做就完了！！没有什么做不到的！！冲冲冲！！🔥🚀",
+      "今天又是打了胜仗的一天！！{kw}！！干就完了！！一起努力的伙伴们加油！！💪",
+      "每天都在进步！！{kw}！！梦想就要这样一步一步实现！！年轻就是资本！！干！！⚡",
+    ],
+  },
+  '美食探店': {
+    '真实走心': [
+      "推荐一家宝藏餐厅，{kw}。真的是那种吃完会想再来的店，不是因为颜值，是因为味道本身很打动人。附上我的探店感受，喜欢的可以去试试。",
+      "本城吃货实名推荐：{kw}。这种店才是真正适合带朋友去的，食物本身说话。",
+      "又去吃了一家，{kw}。吃着吃着就懂了，为什么有些店能一直开下去。",
+    ],
+    '幽默搞怪': [
+      "减肥计划再次失败，因为{kw}……怎么能不去吃！！我有什么办法！！😭 好吃到哭系列",
+      "朋友问我最近在干嘛，在{kw}。这就是我的全部生活了，不接受反驳😂",
+      "我今天打败了减肥的念头，战胜了钱包的哭声，成功去{kw}了。英雄！🤣",
+    ],
+    '高级文艺': [
+      "{kw}。有些味道，吃的是食物，留的是心情。",
+      "城市里总藏着一些值得被发现的角落。{kw}，就是这样的存在。🍃",
+      "好的食物，不只是填饱肚子，是让人安静下来，认真感受当下。{kw}，做到了。",
+    ],
+    '简洁干脆': [
+      "{kw}，好吃，推荐，去吧。",
+      "探店：{kw}。结论：值得。",
+      "{kw}，这家必去。",
+    ],
+    '热情活力': [
+      "天啊！！{kw}！！太！好！吃！了！！赶紧去！！别犹豫！！去了不后悔！！🍜🔥",
+      "吃货们！！{kw}！！冲就完了！！已经是我今年吃过最好吃的之一了！！狂推！！😍",
+      "今天吃到了人生新高度！！{kw}！！每口都是惊喜！！一起去吃吃吃！！🥳",
+    ],
+  },
+  '旅行打卡': {
+    '真实走心': [
+      "来{kw}之前，没想太多。来了以后，只想多待一会儿。有些地方不需要攻略，感受就够了。",
+      "旅行的意义，大概就是{kw}这样的时刻。陌生的风景，然后是对自己的一点点了解。",
+      "总算来了{kw}，实地感受和照片里差很多，主要是更好。这里的空气、节奏、人，都让我安静下来。值得。",
+    ],
+    '幽默搞怪': [
+      "来{kw}打卡了，主要任务：吃东西，拍照，装作很有文化。完成✅😂",
+      "在{kw}，除了美景，还有被我踩进去的一个坑……旅行嘛，这才叫真实体验😅",
+      "旅游攻略第一步：{kw}。旅游攻略第二步：找地方补觉😴 旅行就是这么写实，哈哈！",
+    ],
+    '高级文艺': [
+      "{kw}。有些风景，看了就不想走了。",
+      "旅行是暂时离开，是为了更清楚地看到自己。{kw}，让我明白了这句话。🌊",
+      "去{kw}，不只是打卡，是带着问题出发，带着平静回来。",
+    ],
+    '简洁干脆': [
+      "{kw}，来了，很好，推荐。",
+      "打卡：{kw}。美，值得。",
+      "{kw}，不虚此行。",
+    ],
+    '热情活力': [
+      "哇哦！！{kw}！！美哭了美哭了！！强烈推荐！！必须来！！一定要来！！✈️🌟",
+      "今天在{kw}！！开心炸了！！这里太美了！！拉着所有朋友一起来！！冲！！🎒",
+      "世界那么大，今天来到了{kw}！！不去会后悔！！体验超出预期！！赶紧出发！！🌈",
+    ],
+  },
+  '读书学习': {
+    '真实走心': [
+      "最近在看{kw}，有些句子要反复读，因为说到心里去了。推荐给同样在找方向的你。读书可能不会立刻改变什么，但它在慢慢地改变你看问题的角度。",
+      "读完{kw}，沉默了很久。好书就是这样，它不给你答案，它让你自己去想。",
+      "分享一个最近学到的东西：{kw}。不是课程广告，就是觉得有用，想让更多人知道。",
+    ],
+    '高级文艺': [
+      "读{kw}，像是一场安静的对话。字里行间，是另一个人的思考，也是你自己的回响。",
+      "学习最美的时刻：{kw}，某个句子突然击中你，然后世界安静了一下。",
+      "有些书，读第一遍是故事，读第二遍是人生。{kw}，就是这样的书。",
+    ],
+    '幽默搞怪': [
+      "正在学{kw}，感觉自己棒棒的！（五分钟后：……这也太难了😭）但继续！",
+      "读了{kw}，感觉自己又行了😂 这种感觉能持续多久不知道，但现在很爽！",
+      "学习的感觉：{kw}。感觉学完了能上天，然后遇到实际问题，又回来了😂 继续学！",
+    ],
+    '简洁干脆': [
+      "在看{kw}，很好，推荐。",
+      "今日学习：{kw}。有收获。",
+      "{kw}，读了，值得。",
+    ],
+    '热情活力': [
+      "冲！！在学{kw}！！感觉大脑在升级！！一起学习一起进步！！学就完了！！📚🔥",
+      "今天又充电了！！{kw}！！学到了好多！！知识就是力量！！一起来学！！💡",
+      "爱学习的人最可爱！！{kw}！！停不下来停不下来！！一起卷起来！！😤📖",
+    ],
+  },
+};
+
+function getTemplates(scene, tone, keywords, length, count) {
+  const sceneTemplates = templates[scene] || templates['产品推广'];
+  const toneTemplates = sceneTemplates[tone] || sceneTemplates['真实走心'] || Object.values(sceneTemplates)[0];
+  const kw = keywords || '这个';
+  
+  let pool = [...toneTemplates];
+  while (pool.length < count) pool = [...pool, ...toneTemplates];
+  
+  let results = [];
+  let shuffled = pool.sort(() => Math.random() - 0.5).slice(0, count);
+  
+  for (let t of shuffled) {
+    let text = t.replace(/\{kw\}/g, kw);
+    
+    if (length === 'short') {
+      const sentences = text.split(/[。！？\n]/);
+      text = sentences[0] + (sentences[0].endsWith('！') || sentences[0].endsWith('？') ? '' : '。');
+    } else if (length === 'long') {
+      text = text + '\n\n' + getExtra(scene, kw);
+    }
+    results.push(text.trim());
+  }
+  return results;
+}
+
+function getExtra(scene, kw) {
+  const extras = {
+    '产品推广': `如果你也对${kw}感兴趣，欢迎私信我，我来帮你了解一下。不买也没关系，就是有问题随时可以聊😊`,
+    '励志正能量': `每天进步一点点，一年后就是不一样的自己。你现在走的每一步，都在算数。加油！`,
+    '生活日常': `生活里的小美好，值得被记录。今天你有什么让你开心的事吗？欢迎在评论区分享🌿`,
+    '节日祝福': `节日是个契机，让我们停下来感受彼此的温度。感谢每一个一直在的人，你们让我的生活更有意义❤️`,
+    '创业故事': `如果你也在创业路上，欢迎找我聊聊。不一定能帮上什么，但可以一起打气，一起走。`,
+    '美食探店': `具体地址和营业时间可以私信我，我发你。好吃的一定要分享给更多人知道🍜`,
+    '旅行打卡': `攻略、路线、费用，有想了解的可以私信我，整理好了随时分享给你✈️`,
+    '读书学习': `这本书/课程我自己受益很多，推荐给对这方面感兴趣的朋友。有想了解的可以找我聊聊📚`,
+  };
+  return extras[scene] || '';
+}
+
+function generate() {
+  const keywords = document.getElementById('keywords').value.trim();
+  const length = document.getElementById('length').value;
+  const count = parseInt(document.getElementById('count').value);
+
+  document.getElementById('loading').classList.add('show');
+  document.getElementById('resultArea').classList.remove('show');
+
+  setTimeout(() => {
+    const results = getTemplates(selectedScene, selectedTone, keywords, length, count);
+    
+    document.getElementById('loading').classList.remove('show');
+    document.getElementById('resultCount').textContent = results.length + '条';
+    
+    const list = document.getElementById('resultList');
+    list.innerHTML = '';
+    results.forEach((text, i) => {
+      const item = document.createElement('div');
+      item.className = 'result-item';
+      item.innerHTML = `<div class="result-text" id="rt${i}">${text}</div><button class="copy-btn" onclick="copyOne(${i}, this)">复制</button>`;
+      list.appendChild(item);
+    });
+    
+    document.getElementById('resultArea').classList.add('show');
+    document.getElementById('resultArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 900);
+}
+
+function copyOne(i, btn) {
+  const text = document.getElementById('rt' + i).textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '已复制';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '已复制';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+function copyAll() {
+  const items = document.querySelectorAll('.result-text');
+  let all = '';
+  items.forEach((el, i) => { all += `【文案${i+1}】\n${el.textContent}\n\n`; });
+  navigator.clipboard.writeText(all.trim()).then(() => {
+    const btn = document.querySelector('.copy-all-btn');
+    const orig = btn.textContent;
+    btn.textContent = '已复制全部';
+    setTimeout(() => { btn.textContent = orig; }, 2000);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = all;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  });
+}
+</script>
+</body>
+</html>
